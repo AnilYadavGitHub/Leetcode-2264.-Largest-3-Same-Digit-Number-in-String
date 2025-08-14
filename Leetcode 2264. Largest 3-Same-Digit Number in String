@@ -1,0 +1,26 @@
+class Solution {
+public:
+    string largestGoodInteger(string num) {
+        
+        int ans = 0 , c = 0;
+        for(int i = 1 ; i < num.size() - 1 ; i++){
+            
+            if(num[i - 1] == num[i] && num[i] == num[i + 1]){
+                string str = "";
+                str += num[i];
+                str += num[i];
+                str += num[i];
+                int n = stoi(str);
+                ans = max(ans , n);
+                c++;
+            }
+        } 
+
+        if(ans == 0 && c > 0){
+            return "000";
+        }else if(ans == 0 && c == 0){
+            return "";
+        }else
+        return to_string(ans);
+    }
+};
